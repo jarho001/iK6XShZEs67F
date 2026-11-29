@@ -1088,3 +1088,21 @@ to 5 points against ref-P6-480M.
 Command (from the repository root): python -m pokejax.train.panel spread=<spread final>
 recent=<recent final> --opponent old2359M=<lab 2026-11-24 p7-pairwise-gpu0 checkpoint-8999.npz>
 --baselines --battles 4096 --batch 1024 --seed 0 --team-pool work/teams/heldout-720030.npz
+
+### The ladder bot (bot/)
+
+A standalone player for [Gen 5] Random Battle on Pokemon Showdown: the raw policy of a checkpoint
+(greedy) on the CPU, a random 5-10 s delay before each choice, a random 1-5 minute pause between
+battles, the battle timer on, challenges rejected, chat and private messages logged. It needs only
+the network (bot/model.py), the protocol view (reference/player-view.cjs and the data file) and
+bot/view.cjs; no engine, team pool or simulator. About 0.3 s per decision and 1.5 GB of memory on
+a desktop CPU, so it fits a Raspberry Pi 4 (64-bit OS).
+
+- `python bot/export.py CHECKPOINT bot/model.npz` writes the parameters, the network configuration and
+  an example observation (1.7 MB; the long-run p7-long-recent checkpoint-16121 is committed).
+  The exported model chooses the same actions as pokejax.showdown.player.Policy (40 of 40 test
+  decisions, recurrent state included).
+- `bot/Dockerfile`: python:3.13-slim plus the Node binary, CPU JAX and Flax without its training
+  dependencies (bot/requirements.txt), amd64 and arm64. The build, run and stop commands are in its
+  header comment. Credentials come only from the environment (PS_USERNAME, PS_PASSWORD); logs go to
+  /logs (games.jsonl, pms.jsonl, battles/<room>.log).

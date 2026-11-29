@@ -1,0 +1,12 @@
+# Context for bot/Dockerfile (BuildKit reads this instead of the root .dockerignore).
+*
+!bot/requirements.txt
+!bot/__init__.py
+!bot/model.py
+!bot/play.py
+!bot/view.cjs
+!bot/model.npz
+!data/gen5-data-v1.json
+!reference/player-view.cjs
+!pokejax
+**/__pycache__
