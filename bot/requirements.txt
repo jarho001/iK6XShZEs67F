@@ -1,4 +1,5 @@
-# The bot's runtime only (CPU JAX). Flax is installed without its dependencies
+# The bot's runtime only (CPU JAX), installed without dependency resolution (bot/Dockerfile).
+# Flax (pinned in the Dockerfile) is installed without its dependencies
 # (optax, orbax-checkpoint, tensorstore and treescope are for training); these are
 # the ones flax.linen imports.
 jax==0.12.0.1
